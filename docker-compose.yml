@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: scout_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://scout_user:scout_password@db:5432/scout_db
+      # Add your OpenAI API key here or in a .env file
+      - OPENAI_API_KEY=${OPENAI_API_KEY} 
+    depends_on:
+      - db
+    networks:
+      - scout_network
+
+  db:
+    image: postgres:15-alpine
+    container_name: scout_db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=scout_user
+      - POSTGRES_PASSWORD=scout_password
+      - POSTGRES_DB=scout_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - scout_network
+
+volumes:
+  postgres_data:
+
+networks:
+  scout_network:
+    driver: bridge

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cyberpunk Red Theme */
+  --color-primary: #dc2626;
+  --color-primary-glow: #ef4444;
+  --color-bg-dark: #0a0a0a;
+  
+  /* Terminal Colors */
+  --color-term-key: #fca5a5; /* Red 300 */
+  --color-term-val: #86efac; /* Green 300 */
+}
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: radial-gradient(
+      circle at top,
+      #1a0505 0%, /* Deep Red Hint */
+      #0a0a0a 40%,
+      #000000 100%
+    );
+  background-attachment: fixed; /* Keeps gradient stable on scroll */
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #dc2626; 
+}

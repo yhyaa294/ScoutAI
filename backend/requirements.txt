@@ -1,0 +1,11 @@
+fastapi==0.110.0
+uvicorn==0.27.1
+sqlalchemy==2.0.28
+asyncpg==0.29.0
+python-dotenv==1.0.1
+playwright==1.42.0
+langchain-google-genai==1.0.1
+google-generativeai==0.4.1
+pydantic-settings==2.2.1
+aiosqlite==0.20.0
+midtransclient==1.4.1
